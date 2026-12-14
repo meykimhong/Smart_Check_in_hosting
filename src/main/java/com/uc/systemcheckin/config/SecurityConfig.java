@@ -59,7 +59,7 @@ public class SecurityConfig {
     /** Which frontend origins may call the API: app.cors.allowed-origins (comma separated, or *). */
     @Bean
     public CorsConfigurationSource corsConfigurationSource(
-            @Value("${app.cors.allowed-origins:http://localhost:5500}") String origins) {
+            @Value("${app.cors.allowed-origins:http}") String origins) {
         List<String> list = Arrays.stream(origins.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
         CorsConfiguration cfg = new CorsConfiguration();
         cfg.setAllowedOriginPatterns(list);
